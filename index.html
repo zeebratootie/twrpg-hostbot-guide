@@ -283,7 +283,7 @@
       <code id="heroCmd"><span class="p">wget -O</span> setup-vps-hostbot.sh <span class="p">"https://gist…/setup-vps-hostbot.sh"</span></code>
       <button class="copybtn" data-copy="dl">Copy setup</button>
     </div>
-    <p class="hint">≈ 10 minutes · most of it is the bot compiling itself</p>
+    <p class="hint">≈ 25–35 minutes · most of it is the bot compiling itself</p>
   </div>
 
   <div class="console" aria-hidden="true">
@@ -310,7 +310,7 @@
       <div class="card"><div class="k">Server</div><div class="v">A Linux VPS</div><div class="s">Any cheap Ubuntu 22.04 / 24.04 box (~$5/mo — Linode, DigitalOcean, Vultr…).</div></div>
       <div class="card"><div class="k">Access</div><div class="v">Root console</div><div class="s">The web/serial console your host gives you, or SSH as root.</div></div>
       <div class="card"><div class="k">Account</div><div class="v">A bot login</div><div class="s">A EuroBattle.net account for the bot — its own username and password.</div></div>
-      <div class="card"><div class="k">Time</div><div class="v">~10 minutes</div><div class="s">Mostly hands-off. The bot compiles itself, then starts on its own.</div></div>
+      <div class="card"><div class="k">Time</div><div class="v">~25–35 minutes</div><div class="s">Mostly hands-off. The bot compiles itself, then starts on its own.</div></div>
     </div>
   </section>
 
@@ -349,13 +349,13 @@ chmod +x setup-vps-hostbot.sh</pre>
         <p>The script takes four things. Swap in your own values:</p>
         <div class="code">
           <button class="copy" data-copy="run">copy</button>
-<pre>./setup-vps-hostbot.sh <span class="p">&lt;admins&gt;</span> <span class="p">&lt;bot_user&gt;</span> <span class="p">&lt;password&gt;</span> <span class="p">&lt;bot_name&gt;</span></pre>
+<pre>./setup-vps-hostbot.sh <span class="p">&lt;admins&gt;</span> <span class="p">&lt;EB_username&gt;</span> <span class="p">&lt;EB_password&gt;</span> <span class="p">&lt;bot_name&gt;</span></pre>
         </div>
         <div class="args">
           <div class="h"><div>Argument</div><div>What it is</div><div>Example</div></div>
           <div class="r"><div class="a">admins</div><div class="d">Your <b>in-game name</b>. Comma-separate several; the <b>first</b> is the bot owner.</div><div class="e">crucibles</div></div>
-          <div class="r"><div class="a">bot_user</div><div class="d">The bot's <b>EuroBattle.net</b> account name.</div><div class="e">pep4</div></div>
-          <div class="r"><div class="a">password</div><div class="d">That account's <b>password</b>.</div><div class="e">••••••</div></div>
+          <div class="r"><div class="a">EB_username</div><div class="d">The bot's <b>EuroBattle.net</b> account name.</div><div class="e">pep4</div></div>
+          <div class="r"><div class="a">EB_password</div><div class="d">That <b>EuroBattle.net</b> account's password.</div><div class="e">••••••</div></div>
           <div class="r"><div class="a">bot_name</div><div class="d">Name shown in <b>game lobbies</b> (15 characters max).</div><div class="e">Tino</div></div>
           <div class="r"><div class="a">map_url <span class="opt">optional</span></div><div class="d">Link to a different map to host. Leave it out for the <b>default v0.75b</b>.</div><div class="e">https://…/map.w3x</div></div>
         </div>
@@ -432,7 +432,7 @@ startbot         <span class="c"># bring the bot online now</span></pre>
     <p style="color:var(--stone);max-width:62ch">A new TWRPG version out? Re-run the same command with the new map's download link as a fifth argument — it swaps the hosted map and restarts. Everything else stays the same.</p>
     <div class="code">
       <button class="copy" data-copy="map">copy</button>
-<pre>./setup-vps-hostbot.sh crucibles pep4 <span class="p">&lt;password&gt;</span> Tino <span class="g">'&lt;new_map_url&gt;'</span></pre>
+<pre>./setup-vps-hostbot.sh crucibles pep4 <span class="p">&lt;EB_password&gt;</span> Tino <span class="g">'&lt;new_map_url&gt;'</span></pre>
     </div>
   </section>
 
@@ -453,10 +453,10 @@ startbot         <span class="c"># bring the bot online now</span></pre>
 <script>
   const SNIPPETS = {
     dl: 'wget --no-cache -O setup-vps-hostbot.sh "https://gist.githubusercontent.com/zeebratootie/3e6e557456620d2407b4872d63fa2bfe/raw/setup-vps-hostbot.sh"\nchmod +x setup-vps-hostbot.sh',
-    run: './setup-vps-hostbot.sh <admins> <bot_user> <password> <bot_name>',
+    run: './setup-vps-hostbot.sh <admins> <EB_username> <EB_password> <bot_name>',
     watch: 'top',
     start: 'source ~/.bashrc\nstartbot',
-    map: "./setup-vps-hostbot.sh crucibles pep4 <password> Tino '<new_map_url>'"
+    map: "./setup-vps-hostbot.sh crucibles pep4 <EB_password> Tino '<new_map_url>'"
   };
   document.querySelectorAll('[data-copy]').forEach(btn=>{
     btn.addEventListener('click', async ()=>{
