@@ -293,7 +293,7 @@
       <div class="ln" style="animation-delay:1.0s"><span class="t">[18:15:42]</span> <span class="tag">[AURA]</span> <span class="you">Aura version 13.6.4 — 64 bits</span></div>
       <div class="ln" style="animation-delay:1.35s"><span class="t">[18:15:42]</span> <span class="tag">[AURA]</span> <span class="you">loading map archive…</span></div>
       <div class="ln" style="animation-delay:1.7s"><span class="t">[18:15:43]</span> <span class="tag">[BNET]</span> <span class="ok">logged in as [pep4]</span></div>
-      <div class="ln" style="animation-delay:2.05s"><span class="t">[18:15:43]</span> <span class="tag">[AURA]</span> <span class="you">map loaded · The World RPG v0.75b</span></div>
+      <div class="ln" style="animation-delay:2.05s"><span class="t">[18:15:43]</span> <span class="tag">[AURA]</span> <span class="you">map loaded · The World RPG v0.76a</span></div>
       <div class="ln" style="animation-delay:2.4s"><span class="t">[18:15:43]</span> <span class="tag">[BNET]</span> <span class="ok">joined channel [The Void]</span></div>
       <div class="ln" style="animation-delay:2.85s"><span class="ok">▸ bot online — ready to host<span class="cursor"></span></span></div>
     </div>
@@ -357,7 +357,7 @@ chmod +x setup-vps-hostbot.sh</pre>
           <div class="r"><div class="a">EB_username</div><div class="d">The bot's <b>EuroBattle.net</b> account name.</div><div class="e">pep4</div></div>
           <div class="r"><div class="a">EB_password</div><div class="d">That <b>EuroBattle.net</b> account's password.</div><div class="e">••••••</div></div>
           <div class="r"><div class="a">bot_name</div><div class="d">Name shown in <b>game lobbies</b> (15 characters max).</div><div class="e">Tino</div></div>
-          <div class="r"><div class="a">map_url <span class="opt">optional</span></div><div class="d">Link to a different map to host. Leave it out for the <b>default v0.75b</b>.</div><div class="e">https://…/map.w3x</div></div>
+          <div class="r"><div class="a">map_url <span class="opt">optional</span></div><div class="d">Link to a different map to host. Leave it out for the <b>default v0.76a</b>. <b>Always wrap in single quotes</b> — Discord/CDN links contain <code>&amp;</code> which bash would misinterpret otherwise.</div><div class="e">'https://…/map.w3x'</div></div>
         </div>
         <p class="last" style="margin-top:16px">If a name contains brackets, wrap the whole list in quotes: <code style="font-family:'JetBrains Mono';color:var(--gold-bright)">"crucibles,[dreamer]"</code>.</p>
       </div>
@@ -429,10 +429,16 @@ startbot         <span class="c"># bring the bot online now</span></pre>
   <section>
     <span class="eyebrow">Keeping it current</span>
     <h2>Updating the map</h2>
-    <p style="color:var(--stone);max-width:62ch">A new TWRPG version out? Re-run the same command with the new map's download link as a fifth argument — it swaps the hosted map and restarts. Everything else stays the same.</p>
+    <p style="color:var(--stone);max-width:62ch">A new TWRPG version out? Re-run the same command with the new map's download link as a fifth argument. The script downloads the new map, rewrites the bot config, and <b style="color:var(--parchment)">auto-restarts the bot</b> if it's already running — no manual stopbot/startbot needed.</p>
     <div class="code">
       <button class="copy" data-copy="map">copy</button>
-<pre>./setup-vps-hostbot.sh crucibles pep4 <span class="p">&lt;EB_password&gt;</span> Tino <span class="g">'&lt;new_map_url&gt;'</span></pre>
+<pre>./setup-vps-hostbot.sh <span class="p">'&lt;admins&gt;'</span> <span class="p">&lt;EB_username&gt;</span> <span class="p">&lt;EB_password&gt;</span> <span class="p">&lt;bot_name&gt;</span> <span class="g">'&lt;new_map_url&gt;'</span></pre>
+    </div>
+    <p style="color:var(--stone);max-width:62ch;margin-top:8px">Always wrap the URL in <b style="color:var(--parchment)">single quotes</b>. Discord and CDN links contain <code style="font-family:'JetBrains Mono';color:var(--gold-bright);background:rgba(232,182,90,.08);padding:1px 6px;border-radius:5px">&amp;</code> characters that bash splits on without quotes, breaking the download.</p>
+    <p style="color:var(--stone);max-width:62ch">Since <b style="color:var(--parchment)">v0.76a is now the default</b>, you can also just omit the URL to get the latest built-in version:</p>
+    <div class="code">
+      <button class="copy" data-copy="mapdefault">copy</button>
+<pre>./setup-vps-hostbot.sh <span class="p">'&lt;admins&gt;'</span> <span class="p">&lt;EB_username&gt;</span> <span class="p">&lt;EB_password&gt;</span> <span class="p">&lt;bot_name&gt;</span></pre>
     </div>
   </section>
 
@@ -456,7 +462,8 @@ startbot         <span class="c"># bring the bot online now</span></pre>
     run: './setup-vps-hostbot.sh <admins> <EB_username> <EB_password> <bot_name>',
     watch: 'top',
     start: 'source ~/.bashrc\nstartbot',
-    map: "./setup-vps-hostbot.sh crucibles pep4 <EB_password> Tino '<new_map_url>'"
+    map: "./setup-vps-hostbot.sh '<admins>' <EB_username> <EB_password> <bot_name> '<new_map_url>'",
+    mapdefault: "./setup-vps-hostbot.sh '<admins>' <EB_username> <EB_password> <bot_name>"
   };
   document.querySelectorAll('[data-copy]').forEach(btn=>{
     btn.addEventListener('click', async ()=>{
