@@ -283,7 +283,7 @@
       <code id="heroCmd"><span class="p">wget -O</span> setup-vps-hostbot.sh <span class="p">"https://gist…/setup-vps-hostbot.sh"</span></code>
       <button class="copybtn" data-copy="dl">Copy setup</button>
     </div>
-    <p class="hint">≈ 25–35 minutes · most of it is the bot compiling itself</p>
+    <p class="hint">≈ 2 min with pre-built binary — or ~25 min compiling from source</p>
   </div>
 
   <div class="console" aria-hidden="true">
@@ -310,7 +310,7 @@
       <div class="card"><div class="k">Server</div><div class="v">A Linux VPS</div><div class="s">Any cheap Ubuntu 22.04 / 24.04 box (~$5/mo — Linode, DigitalOcean, Vultr…).</div></div>
       <div class="card"><div class="k">Access</div><div class="v">Root console</div><div class="s">The web/serial console your host gives you, or SSH as root.</div></div>
       <div class="card"><div class="k">Account</div><div class="v">A bot login</div><div class="s">A EuroBattle.net account for the bot — its own username and password.</div></div>
-      <div class="card"><div class="k">Time</div><div class="v">~25–35 minutes</div><div class="s">Mostly hands-off. The bot compiles itself, then starts on its own.</div></div>
+      <div class="card"><div class="k">Time</div><div class="v">~2 min (binary)</div><div class="s">Pre-built binary installs in seconds. Compile from source takes ~25 min.</div></div>
     </div>
   </section>
 
@@ -346,7 +346,13 @@ chmod +x setup-vps-hostbot.sh</pre>
       <div class="num">03</div>
       <div>
         <h3>Run it with your details</h3>
-        <p>The script takes four things. Swap in your own values:</p>
+        <p><b>Recommended — pre-built binary (~2 min):</b> Set <code style="font-family:'JetBrains Mono';color:var(--gold-bright)">AURA_RELEASE_URL</code> to skip compilation entirely and download the ready-to-run binary:</p>
+        <div class="code">
+          <button class="copy" data-copy="runbin">copy</button>
+<pre>AURA_RELEASE_URL=<span class="g">'https://github.com/zeebratootie/aura-bot/releases/download/latest/aura-linux-x64.tar.gz'</span> \
+./setup-vps-hostbot.sh <span class="p">&lt;admins&gt;</span> <span class="p">&lt;EB_username&gt;</span> <span class="p">&lt;EB_password&gt;</span> <span class="p">&lt;bot_name&gt;</span></pre>
+        </div>
+        <p>Or <b>compile from source (~25 min)</b> — omit <code style="font-family:'JetBrains Mono';color:var(--gold-bright)">AURA_RELEASE_URL</code>:</p>
         <div class="code">
           <button class="copy" data-copy="run">copy</button>
 <pre>./setup-vps-hostbot.sh <span class="p">&lt;admins&gt;</span> <span class="p">&lt;EB_username&gt;</span> <span class="p">&lt;EB_password&gt;</span> <span class="p">&lt;bot_name&gt;</span></pre>
@@ -366,8 +372,9 @@ chmod +x setup-vps-hostbot.sh</pre>
     <div class="step">
       <div class="num">04</div>
       <div>
-        <h3>Let it build</h3>
-        <p>The script installs everything and compiles the bot. The long part is one quiet stretch at the end while it links — that's normal. To confirm it's working, not frozen:</p>
+        <h3>Wait (or don't — binary is instant)</h3>
+        <p><b>Pre-built binary path:</b> the tarball extracts in seconds — setup is done in ~2 minutes total. Skip straight to step 5.</p>
+        <p><b>Compile from source path:</b> the script installs deps and compiles. The long part is one quiet stretch at the end while it links — that's normal. Confirm it's working:</p>
         <div class="code">
           <button class="copy" data-copy="watch">copy</button>
 <pre><span class="c"># a compiler at ~100% CPU = it's working</span>
@@ -399,6 +406,30 @@ startbot         <span class="c"># bring the bot online now</span></pre>
 
   <div class="divider"></div>
 
+  <!-- AVAILABLE BUILDS -->
+  <section>
+    <span class="eyebrow">Pre-built binaries</span>
+    <h2>Available builds</h2>
+    <p style="color:var(--stone);max-width:62ch">Built by <a href="https://github.com/zeebratootie/aura-bot/actions" target="_blank" rel="noopener">GitHub Actions</a> on Ubuntu 24.04 — works on Ubuntu 22.04 and 24.04. Each tarball contains <code style="font-family:'JetBrains Mono';color:var(--gold-bright);background:rgba(232,182,90,.08);padding:1px 6px;border-radius:5px">aura</code>, <code style="font-family:'JetBrains Mono';color:var(--gold-bright);background:rgba(232,182,90,.08);padding:1px 6px;border-radius:5px">libstorm.so</code>, and <code style="font-family:'JetBrains Mono';color:var(--gold-bright);background:rgba(232,182,90,.08);padding:1px 6px;border-radius:5px">libbncsutil.so</code>.</p>
+    <div class="args" style="margin-top:18px">
+      <div class="h"><div>Version</div><div>What it is</div><div>AURA_RELEASE_URL</div></div>
+      <div class="r">
+        <div class="a">latest</div>
+        <div class="d"><b>Rolling pre-release</b> — rebuilt on every push to master. Always the most current build. Also includes <code>twrpgv0.76a_eng.w3x</code> as a release asset.</div>
+        <div class="e">…/download/<b>latest</b>/aura-linux-x64.tar.gz</div>
+      </div>
+    </div>
+    <p style="color:var(--stone);max-width:62ch;margin-top:18px">To pin to a specific tagged release, swap <code style="font-family:'JetBrains Mono';color:var(--gold-bright);background:rgba(232,182,90,.08);padding:1px 6px;border-radius:5px">latest</code> for the tag name (e.g. <code style="font-family:'JetBrains Mono';color:var(--gold-bright);background:rgba(232,182,90,.08);padding:1px 6px;border-radius:5px">v1.0.0</code>):</p>
+    <div class="code">
+      <button class="copy" data-copy="runver">copy</button>
+<pre>AURA_RELEASE_URL=<span class="g">'https://github.com/zeebratootie/aura-bot/releases/download/v1.0.0/aura-linux-x64.tar.gz'</span> \
+./setup-vps-hostbot.sh <span class="p">&lt;admins&gt;</span> <span class="p">&lt;EB_username&gt;</span> <span class="p">&lt;EB_password&gt;</span> <span class="p">&lt;bot_name&gt;</span></pre>
+    </div>
+    <p style="color:var(--stone);max-width:62ch">See all releases on <a href="https://github.com/zeebratootie/aura-bot/releases" target="_blank" rel="noopener">github.com/zeebratootie/aura-bot/releases ↗</a></p>
+  </section>
+
+  <div class="divider"></div>
+
   <!-- IS IT WORKING -->
   <section>
     <span class="eyebrow">Confirm &amp; troubleshoot</span>
@@ -416,8 +447,9 @@ startbot         <span class="c"># bring the bot online now</span></pre>
       <div class="sign warn">
         <div class="t">◆ Looks stuck (but isn't)</div>
         <ul>
-          <li>The build goes silent for a few minutes at the end — that's the final link step. <code>top</code> will show it still working.</li>
+          <li><b>Source build only:</b> the build goes silent for a few minutes at the end — that's the final link step. <code>top</code> will show it still working.</li>
           <li><code>startbot: command not found</code> → run <code>source ~/.bashrc</code> first.</li>
+          <li>Map already on disk? The script skips the download if the file exists and is non-zero bytes.</li>
         </ul>
       </div>
     </div>
@@ -459,7 +491,9 @@ startbot         <span class="c"># bring the bot online now</span></pre>
 <script>
   const SNIPPETS = {
     dl: 'wget --no-cache -O setup-vps-hostbot.sh "https://gist.githubusercontent.com/zeebratootie/3e6e557456620d2407b4872d63fa2bfe/raw/setup-vps-hostbot.sh"\nchmod +x setup-vps-hostbot.sh',
+    runbin: "AURA_RELEASE_URL='https://github.com/zeebratootie/aura-bot/releases/download/latest/aura-linux-x64.tar.gz' \\\n./setup-vps-hostbot.sh <admins> <EB_username> <EB_password> <bot_name>",
     run: './setup-vps-hostbot.sh <admins> <EB_username> <EB_password> <bot_name>',
+    runver: "AURA_RELEASE_URL='https://github.com/zeebratootie/aura-bot/releases/download/v1.0.0/aura-linux-x64.tar.gz' \\\n./setup-vps-hostbot.sh <admins> <EB_username> <EB_password> <bot_name>",
     watch: 'top',
     start: 'source ~/.bashrc\nstartbot',
     map: "./setup-vps-hostbot.sh '<admins>' <EB_username> <EB_password> <bot_name> '<new_map_url>'",
